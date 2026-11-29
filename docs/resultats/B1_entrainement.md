@@ -43,3 +43,19 @@ Vérification sur le poste P5 (macOS, Apple A18 Pro, 8 Go) : python -m b1.script
 ## Itération (MOBOTU-73, 28/11/2026)
 
 Décision D15 : v1 confirmée, sans entraînement de v2 (calendrier, voir docs/decisions.md). models.lock.json désigne adaptateur-v1.gguf (révision c97bf3bfa8ef0cd29bfecdfd5a1faea507c791ac).
+
+## Transfert de l'adaptateur : PEFT (base NF4) et llama.cpp (base Q4_K_M)
+
+Date : 29/11/2026 · commit : 5b6ec43 · poste : P2 (Windows 11, Intel Core i5-1235U,8 Go) · adaptateur : adaptateur-v1.gguf (révision c97bf3bfa8ef0cd29bfecdfd5a1faea507c791ac de models.lock.json)
+Commande : python -m b1.eval.comparer_transfert --peft b1/training/donnees/peft_dev20.jsonl
+
+| Mesure | Valeur |
+|---|---|
+| Prompts comparés (10 réponses, 5 hors corpus, 5 sans preuve) | 20 |
+| Accord sur l'abstention | 0,95 (19 / 20) |
+| Accord sur la présence de citations | 0,95 (19 / 20) |
+| Réponses identiques au caractère près | 15 / 20 |
+
+Écarts observés : sur `dev-P2-005` (seul désaccord d'abstention et de citation), PEFT s'abstient alors que llama.cpp répond avec une citation valide (`[S1]`) ; sur `dev-P2-008` (parmi les 4 écarts purement rédactionnels avec `dev-P2-001`, `dev-P2-004` et `dev-P2-006`), les deux chaînes donnent `4,50 € par heure de présence`, mais PEFT cite `[S1]` tandis que llama.cpp cite `[S3]`.
+Règle (docs/architecture_B1.md, section 5) : au-dessous de 80 % d'accord, la base Q8_0 est essayée sur les postes de 16 Go.
+Conclusion : accord suffisant, la base Q4_K_M est conservée.
