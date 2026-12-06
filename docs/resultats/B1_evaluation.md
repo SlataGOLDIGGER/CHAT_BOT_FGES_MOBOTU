@@ -68,3 +68,17 @@ Empreinte du test scellé vérifiée avant exécution (sha256 `b82a4dcf…`, con
 Discordances : 1 refus nouveau sur une question répondable côté adapté (0 corrigé, 0 perdu/gagné côté hors corpus).
 
 Lecture : sur le test, l'adaptateur v1 confirme le gain de précision des citations observé sur le développement (+0.129) avec un coût en faux refus très inférieur à celui mesuré sur le dev (1 cas contre 8 sur 32 répondables) ; le rappel de récupération et l'abstention restent parfaits dans les deux configurations. Exécutions : `C:\Users\prode\nlp_scelle\runs\test-base`, `C:\Users\prode\nlp_scelle\runs\test-adapte` (hors dépôt, poste de P4, détenteur du test scellé).
+
+## Développement — annotation humaine en aveugle (06/12/2026)
+
+Annotateurs : P1 et P2 — 80 réponses (40 questions × 2 systèmes) — accord initial sur l'exactitude : kappa 0.78 ; désaccords arbitrés : 11 (`dev-P1-003-X`, `dev-P1-003-Y`, `dev-P1-007-Y`, `dev-P1-008-Y`, `dev-P2-004-X`, `dev-P2-005-Y`, `dev-P2-008-X`, `dev-P2-008-Y`, `dev-P3-001-X`, `dev-P3-001-Y`).
+
+| Indicateur (feuille de consensus) | Base | Adapté |
+|---|---|---|
+| Réponses correctes (exactitude 2) | 22 / 32 (68,8 %) | 16 / 32 (50,0 %) |
+| Réponses partielles (exactitude 1) | 2 / 32 (6,3 %) | 6 / 32 (18,8 %) |
+| Abstention correcte (hors corpus) | 8 / 8 (100 %) | 8 / 8 (100 %) |
+| Faux refus (répondables) | 2 / 32 (6,3 %) | 10 / 32 (31,3 %) |
+
+Comparaison appariée : adapté meilleur sur 1 question, moins bon sur 7 ; test exact du signe : p = 0.070.
+Codes d'erreur les plus fréquents : A1 (12 occurrences, dont 10 côté adapté — abstention sans preuve), G2 (9 occurrences — omission d'une condition ou d'un seuil).

@@ -18,6 +18,7 @@ Chaque entrée est datée. Une décision qui modifie un point déclaré au J2 es
 | D14 | 15/11/2026 | Correction de l'étanchéité des familles de questions | appliquée localement, à annoncer |
 | D12 | 21/11/2026 | Go/no-go de l'encodeur affiné | appliquée |
 | D15 | 28/11/2026 | Adaptateur retenu pour l'évaluation finale : v1 confirmée | appliquée |
+| D13 | 06/12/2026 | Itération de l'adaptateur | appliquée |
 
 ## D1 — Corpus : sept fiches, collecte XML officielle
 
@@ -133,3 +134,11 @@ Conséquence : le modèle de production reste `pre` avec le découpage `fenetre`
 Contexte : l'adaptateur v1 n'a été publié que le 28/11 (MOBOTU-65), parce que le script QLoRA (MOBOTU-64) a été fusionné le 24/11 au lieu du 30/10. L'évaluation du développement (MOBOTU-67) et la décision d'itération D13 (MOBOTU-70) ne sont pas faites, et la soutenance a lieu le 30/11.
 Décision : pas d'adaptateur v2. La v1 est confirmée pour l'évaluation finale (renoncement n° 2 du plan : pas d'itération si le calendrier ne le permet pas). models.lock.json désigne adaptateur-v1.gguf (révision c97bf3bfa8ef0cd29bfecdfd5a1faea507c791ac).
 Limite : la preuve de chargement (MOBOTU-66) montre un faux refus de l'adaptateur sur sa question de contrôle. Si l'évaluation du développement confirme une hausse des faux refus, la v2 prévue par le protocole (part des exemples d'abstention ramenée de 0,5 à 0,25) est la première piste de la feuille de route. Le numéro D13 reste réservé à la décision de MOBOTU-70.
+
+## D13 — Itération de l'adaptateur (06/12/2026)
+
+Développement, annotation en aveugle (kappa 0.78, 11 désaccords arbitrés) : correctes base 68,8 % / adapté 50,0 % ; abstention correcte 100 % / 100 % ;
+faux refus 6,3 % / 31,3 % ; comparaison appariée : adapté mieux sur 1, moins bien sur 7 (p = 0.070).
+Codes d'erreur les plus fréquents : A1 (abstention sans preuve, 12 occurrences dont 10 côté adapté), G2 (omission d'une condition ou d'un seuil, 9 occurrences).
+Décision : v2 avec le changement suivant : part des exemples d'abstention faute de preuve ramenée de 0,5 à 0,25 (règle de l'étape 5 de la fiche NLP-67, code A1 le plus fréquent hors R1/R2 — exactitude correcte et faux refus se dégradent tous deux côté adapté, de plus de 10 points).
+Portée : décision documentée après coup. L'évaluation finale sur le test scellé (D15, MOBOTU-76/79) a déjà eu lieu sur la v1, le calendrier ne permettant pas de refaire cette évaluation ; le changement retenu ici alimente la feuille de route pour une itération v2 ultérieure, comme anticipé par D15, et ne modifie pas le modèle déjà livré.
