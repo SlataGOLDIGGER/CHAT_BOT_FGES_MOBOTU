@@ -68,3 +68,25 @@ Empreinte du test scellé vérifiée avant exécution (sha256 `b82a4dcf…`, con
 Discordances : 1 refus nouveau sur une question répondable côté adapté (0 corrigé, 0 perdu/gagné côté hors corpus).
 
 Lecture : sur le test, l'adaptateur v1 confirme le gain de précision des citations observé sur le développement (+0.129) avec un coût en faux refus très inférieur à celui mesuré sur le dev (1 cas contre 8 sur 32 répondables) ; le rappel de récupération et l'abstention restent parfaits dans les deux configurations. Exécutions : `C:\Users\prode\nlp_scelle\runs\test-base`, `C:\Users\prode\nlp_scelle\runs\test-adapte` (hors dépôt, poste de P4, détenteur du test scellé).
+
+## Test scellé - résultats avant/après (06/12/2026, commit du tag b1-config-gelee, poste de P4)
+
+Relecture humaine en aveugle des 40 réponses du test scellé par P1 et P2, grille exactitude/appui (`docs/protocole_evaluation.md`, section 4). 5 désaccords d'exactitude arbitrés conjointement par P1 et P2 : `test-011-Y`, `test-021-Y`, `test-027-Y`, `test-030-X`, `test-030-Y`. Agrégation : `b1/eval/agreger_annotation.py`.
+
+| Indicateur | Base (échelle 0) | Adapté v1 (échelle 1) | Écart |
+|---|---|---|---|
+| Exactitude correcte / partielle / incorrecte (réponses notées, hors abstentions) | 26 / 2 / 2 sur 30 (86,7 % / 6,7 % / 6,7 %) | 26 / 2 / 1 sur 29 (89,7 % / 6,9 % / 3,4 %) | +3,0 pt correcte |
+| Appui moyen des citations (sur 2) | 1.67 | 1.93 | +0.26 |
+| Abstention correcte (10 hors corpus) | 1.0 | 1.0 | 0 |
+| Faux refus (30 répondables) | 0.0 | 0.033 | +0.033 |
+| Précision des citations (automatique) | 0.837 | 0.966 | +0.129 |
+| Réponses avec citation invalide | 0 | 0 | 0 |
+| Latence p50 / p95 (s) | 14.0 / 19.81 | 12.99 / 15.46 | -1.01 / -4.35 |
+| Débit (tokens/s) | 17.1 | 16.6 | -0.5 |
+
+Accord entre annotateurs : kappa 0.87 avant arbitrage, 5 désaccords arbitrés (tous dans le sens P2 plus indulgent que P1, cf. `C:\Users\prode\nlp_scelle\annotation\test-v1\feuille_test_consensus.csv`).
+Comparaison appariée (réussite = réponse correcte sur les répondables, ou abstention correcte hors corpus) : adapté meilleur que base sur 3 questions, moins bon sur 3 ; test exact du signe p = 1.000.
+
+Lecture : la relecture humaine confirme le gain d'appui des citations observé par la mesure automatique (+0.26 sur 2, cohérent avec +0.129 sur la précision automatique) et une exactitude légèrement supérieure côté adapté (89,7 % contre 86,7 % de réponses correctes), au prix d'une abstention supplémentaire sur une question répondable. Le test exact du signe ne détecte pas de différence significative entre les deux systèmes sur l'ensemble des 40 questions (p = 1.000, 3 améliorations contre 3 dégradations) : l'écart observé sur les indicateurs agrégés ne se traduit pas en avantage net question par question sur un échantillon de cette taille.
+
+Limites : 40 questions, 12 familles ; annotateurs membres de l'équipe (P1, P2) ; une seule graine d'entraînement pour l'adaptateur v1 ; 5 désaccords sur 40 (kappa 0.87) ont nécessité un arbitrage, chacun en faveur d'une lecture plus indulgente de P2 sur des réponses incomplètes plutôt que fausses.
